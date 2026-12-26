@@ -4451,6 +4451,7 @@
             document.querySelectorAll(':not(.diff)[title]').forEach(el => el.removeAttribute('title'));
             let d = new URLSearchParams(location.search).get('d');
             if (d) goTo(d - 1);
+            applyTheme(true);
         })();
     </script>
 </body>

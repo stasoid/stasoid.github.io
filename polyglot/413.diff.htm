@@ -4456,7 +4456,11 @@
                 if (!diff) return;
                 var title = diff.getAttribute('title') || diff.getAttribute('data-tip');
                 var n = +title.match(/^Diff (\d+)/)[1];
-                goTo(n - 1);
+                //goTo(n - 1);
+                var k = n - 1; // 0-based
+                //render(true);
+                markCurrentDiff(k);
+                setLineInspector(diffs[k].l[0]);
             });
         })();
     </script>

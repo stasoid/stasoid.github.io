@@ -3373,6 +3373,7 @@
                 heights[s[1]] += sign * (BAR + GAP_BOTTOM);
             }
             function setCard(k, closed) {
+                return;
                 var old = cardSpan();
                 cardRoom(old, -1);
                 cardDiff = k;
@@ -3531,7 +3532,7 @@
                 k = Math.max(0, Math.min(diffs.length - 1, k));
                 // A diff in a collapsed folder: the folders around it open
                 if (dir && dir.reveal(diffs[k].l[0], diffs[k].l[1])) estimateHeights();
-                //setCard(k, k === cardDiff && cardClosed);
+                setCard(k, k === cardDiff && cardClosed);
                 var l = view.span(k);
                 function center() {
                     var top = tops[l[0]], height = tops[l[1] + 1] - top, viewHeight = view.panes[0].file.clientHeight;
@@ -3565,12 +3566,12 @@
                     if (diffs.length) {
                         // The card moves to the change; the clicked row stays where it is
                         var k = closestDiffToRow(index);
-                        /*if (k !== cardDiff) {
+                        if (k !== cardDiff) {
                             var y = tops[index] - pane.file.scrollTop;
                             setCard(k, false);
                             scrollTo(tops[index] - y);
                             render(true);
-                        }*/
+                        }
                         markCurrentDiff(k);
                     }
                     setLineInspector(view.paneRow(index));

@@ -4447,6 +4447,8 @@
             if (cur < 0 && diffs.length) goTo(0);
             if (!diffs.length) render(true);
             initTooltips();
+            let d = new URLSearchParams(location.search).get('d');
+            if (d) goTo(d - 1);
         })();
     </script>
 </body>

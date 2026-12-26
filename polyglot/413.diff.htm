@@ -2939,7 +2939,7 @@
                 }
                 function html(r, lift, marks) {
                     var fr = r.dir, i = r.i, d = diffs[r[2] - 1] ? r[2] : 0;
-                    var h = '<div class="l ' + r[1] + lift + outline(i) + (d ? ' d' + d + '" title="' + esc(diffs[d - 1].d) : '') + '">';
+                    var h = '<div class="l ' + r[1] + lift + outline(i) + (d ? ' d' + d + '" _title="' + esc(diffs[d - 1].d) : '') + '">';
                     // A group's caption (lh) has its line beside the text, which data-content keeps clear
                     if (fr[3] & 4) return h.replace(/">$/, '" data-content="' + esc(fr[4][0]) + String.fromCharCode(160) + '">') +
                         '<span class="dCapT">' + esc(fr[4][0]) + '</span></div>';
@@ -3219,7 +3219,7 @@
                 if (r.dir) return dir.html(r, lift, marks);
                 // A diff number missing from the list (EDP can mark one the list leaves out) is ignored
                 var d = diffs[r[2] - 1] ? r[2] : 0;
-                var h = '<div class="l ' + r[1] + (r[0] === 'h' ? ' hidRow' + (holdsCurrentDiff(r) ? ' hidCur' : '') : '') + lift + (d ? ' d' + d + '" title="' + esc(diffs[d - 1].d) : '') +
+                var h = '<div class="l ' + r[1] + (r[0] === 'h' ? ' hidRow' + (holdsCurrentDiff(r) ? ' hidCur' : '') : '') + lift + (d ? ' d' + d + '" _title="' + esc(diffs[d - 1].d) : '') +
                     (r.length > 5 ? '" data-p="' + r[5] : '') + '">' + segmentsHTML(r, marks);
                 if (r[3]) h += '<div class="' + r[1] + 'b"></div>';
                 return h + '</div>';
@@ -4448,7 +4448,6 @@
             if (cur < 0 && diffs.length) goTo(0);
             if (!diffs.length) render(true);
             initTooltips();
-            document.querySelectorAll(':not(.diff)[title]').forEach(el => el.removeAttribute('title'));
             let d = new URLSearchParams(location.search).get('d');
             if (d) goTo(d - 1);
             applyTheme(true);
